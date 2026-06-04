@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapache Bikes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Mapache Bikes</div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="bicicletas.html">Bicicletas</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="inicio" class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            Bicicletas seleccionadas en Cochabamba
+        </span>
+
+        <h1>
+            Encuentra tu próxima <span>bicicleta</span>
+        </h1>
+
+        <p>
+            Modelos urbanos y de montaña con componentes confiables,
+            precios competitivos y atención personalizada.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="bicicletas.html" class="hero-btn">
+                Ver Bicicletas
+            </a>
+
+            <a
+                href="https://wa.me/59162723822"
+                target="_blank"
+                class="hero-btn secondary-btn"
+            >
+                Contactar por WhatsApp
+            </a>
+
+        </div>
+
+        <div class="hero-cards">
+
+            <button
+                class="hero-card"
+                onclick="window.location.href='bicicletas.html?categoria=Bicicleta Urbana'"
+            >
+                <div class="hero-card-icon">🚲</div>
+
+                <div>
+                    <h3>Urbanas</h3>
+                    <p>Ideales para ciudad, cómodas y prácticas.</p>
+                </div>
+
+                <span>›</span>
+            </button>
+
+            <button
+                class="hero-card"
+                onclick="window.location.href='bicicletas.html?categoria=Bicicleta de Montaña'"
+            >
+                <div class="hero-card-icon">⛰️</div>
+
+                <div>
+                    <h3>Montaña</h3>
+                    <p>Rendimiento y resistencia para cualquier terreno.</p>
+                </div>
+
+                <span>›</span>
+            </button>
+
+            <a
+                href="https://maps.app.goo.gl/1gJGPRsekMgbMojQ7"
+                target="_blank"
+                class="hero-card local-card"
+            >
+                <div class="hero-card-icon">📍</div>
+
+                <div>
+                    <h3>Local</h3>
+                    <p>Visítanos en Cochabamba.</p>
+                </div>
+
+                <span>›</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<button
+    class="feedback-float"
+    onclick="openFeedback()"
+>
+    Danos tu opinión
+</button>
+
+<div
+    id="feedbackModal"
+    class="feedback-modal"
+>
+
+    <div class="feedback-box">
+
+        <span
+            class="close-feedback"
+            onclick="closeFeedback()"
+        >
+            ×
+        </span>
+
+        <h2>Tu opinión es importante</h2>
+
+        <textarea
+            id="feedbackText"
+            placeholder="Escribe tu opinión..."
+        ></textarea>
+
+        <button
+            class="send-feedback-btn"
+            onclick="sendFeedback()"
+        >
+            Enviar
+        </button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+    emailjs.init("j_Pw44IVBOsblgPPN");
+</script>
+
+<script src="js/feedback.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1482 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:#111827;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:1.6rem;
+    font-weight:bold;
+    color:#f97316;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#f97316;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    position:relative;
+    min-height:100vh;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    padding:80px 8%;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15,23,42,.98) 0%,
+            rgba(15,23,42,.88) 45%,
+            rgba(15,23,42,.55) 100%
+        ),
+        url("../img/hero-bike.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(249,115,22,.25),
+            transparent 35%
+        );
+    pointer-events:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:1100px;
+    width:100%;
+}
+
+.hero-badge{
+    display:inline-block;
+    background:rgba(249,115,22,.12);
+    color:#f97316;
+    border:1px solid rgba(249,115,22,.45);
+    padding:10px 18px;
+    border-radius:30px;
+    margin-bottom:30px;
+    font-weight:bold;
+}
+
+.hero h1{
+    max-width:760px;
+    font-size:5rem;
+    line-height:1.05;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:#f97316;
+}
+
+.hero p{
+    max-width:680px;
+    color:#cbd5e1;
+    font-size:1.15rem;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-bottom:55px;
+}
+
+.hero-btn{
+    display:inline-block;
+    text-decoration:none;
+    background:#f97316;
+    color:white;
+    padding:16px 34px;
+    border-radius:12px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-3px);
+    opacity:.9;
+}
+
+.secondary-btn{
+    background:rgba(15,23,42,.7);
+    border:1px solid #f97316;
+}
+
+.hero-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.hero-card{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    text-align:left;
+    text-decoration:none;
+
+    background:rgba(30,41,59,.72);
+    border:1px solid #334155;
+    color:white;
+
+    padding:24px;
+    border-radius:18px;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero-card:hover{
+    transform:translateY(-5px);
+    border-color:#f97316;
+}
+
+.hero-card-icon{
+    width:65px;
+    height:65px;
+    min-width:65px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+    background:rgba(249,115,22,.15);
+
+    font-size:2rem;
+}
+
+.hero-card h3{
+    margin-bottom:8px;
+    font-size:1.4rem;
+}
+
+.hero-card p{
+    margin:0;
+    font-size:.95rem;
+    line-height:1.5;
+}
+
+.hero-card span{
+    margin-left:auto;
+    font-size:2rem;
+    color:#f97316;
+}
+
+.local-card:hover{
+    border-color:#22c55e;
+}
+/* =========================
+   FILTROS
+========================= */
+
+.filters{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+}
+
+.filters input,
+.filters select{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    min-width:220px;
+    background:#1e293b;
+    color:white;
+}
+
+.filters input::placeholder{
+    color:#94a3b8;
+}
+
+/* =========================
+   CATALOGO
+========================= */
+
+.catalog{
+    padding:80px 8%;
+}
+
+.catalog h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+
+.bike-card{
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:16px;
+    padding:25px;
+    transition:.3s;
+}
+
+.bike-card:hover{
+    transform:translateY(-5px);
+    border-color:#f97316;
+}
+
+.bike-image{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:15px;
+    border:1px solid #334155;
+}
+
+.bike-category{
+    display:inline-block;
+    background:#334155;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:.8rem;
+    margin-bottom:15px;
+}
+
+.bike-card h3{
+    margin-bottom:15px;
+}
+
+.bike-price{
+    font-size:1.5rem;
+    font-weight:bold;
+    color:#f97316;
+    margin-bottom:20px;
+}
+
+.view-btn{
+    width:100%;
+    border:none;
+    background:#f97316;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.view-btn:hover{
+    opacity:.9;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-content{
+    width:90%;
+    max-width:600px;
+    background:#1e293b;
+    padding:35px;
+    border-radius:20px;
+    position:relative;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    border:none;
+    background:none;
+    color:#f97316;
+    font-size:2rem;
+    cursor:pointer;
+}
+
+.modal-content h2{
+    margin-bottom:15px;
+}
+
+.modal-content p{
+    color:#cbd5e1;
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.about h2{
+    margin-bottom:20px;
+}
+
+.about p{
+    max-width:700px;
+    margin:auto;
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+/* =========================
+   CONTACTO
+========================= */
+
+.contact{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.contact h2{
+    margin-bottom:20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#111827;
+    color:#cbd5e1;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .hero{
+        min-height:60vh;
+    }
+    .hero h1{
+    font-size:3rem;
+    .hero{
+    padding:70px 6%;
+    background-position:center;
+}
+
+.hero h1{
+    font-size:3rem;
+}
+
+.hero-cards{
+    grid-template-columns:1fr;
+}
+
+.hero-buttons{
+    flex-direction:column;
+}
+
+.hero-btn{
+    text-align:center;
+}
+}
+
+.hero-stats{
+    grid-template-columns:1fr;
+}
+
+.hero{
+    padding:70px 6%;
+}
+}
+/* =========================
+   FEATURES
+========================= */
+
+.features{
+    padding:80px 8%;
+}
+
+.features h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.feature-card{
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:16px;
+    padding:30px;
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-5px);
+    border-color:#f97316;
+}
+
+.feature-card h3{
+    margin-bottom:15px;
+    color:#f97316;
+}
+
+.feature-card p{
+    color:#cbd5e1;
+    line-height:1.7;
+}
+/* =========================
+   CARRITO
+========================= */
+
+.cart{
+    background:#f97316;
+    color:white;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.card-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.card-buttons button{
+    flex:1;
+}
+
+.cart-btn{
+    border:none;
+    background:#334155;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+/* =========================
+   SIDEBAR CARRITO
+========================= */
+
+.cart{
+    cursor:pointer;
+}
+
+.cart-sidebar{
+
+    position:fixed;
+
+    top:0;
+    right:-400px;
+
+    width:350px;
+    height:100vh;
+
+    background:#111827;
+
+    border-left:1px solid #334155;
+
+    transition:.3s;
+
+    z-index:1000;
+
+    padding:25px;
+
+    overflow-y:auto;
+}
+
+.cart-sidebar.active{
+    right:0;
+}
+
+.cart-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.close-cart{
+
+    font-size:2rem;
+
+    cursor:pointer;
+
+    color:#f97316;
+}
+
+.cart-item{
+
+    background:#1e293b;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    margin-bottom:15px;
+}
+
+.cart-item h4{
+    margin-bottom:10px;
+}
+
+.cart-item-price{
+    color:#f97316;
+    font-weight:bold;
+}
+.cart-total{
+
+    margin-top:20px;
+
+    padding-top:20px;
+
+    border-top:1px solid #334155;
+
+    font-size:1.2rem;
+
+    font-weight:bold;
+
+    display:flex;
+
+    justify-content:space-between;
+}
+
+.remove-btn{
+
+    background:#dc2626;
+
+    border:none;
+
+    color:white;
+
+    padding:8px 12px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    margin-top:10px;
+}
+.whatsapp-btn{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    background:#25D366;
+
+    color:white;
+
+    transition:.3s;
+}
+
+.whatsapp-btn:hover{
+    opacity:.9;
+}
+.clear-cart-btn{
+
+    width:100%;
+
+    margin-top:10px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:#dc2626;
+
+    color:white;
+}
+.modal-specs p{
+    margin-bottom:10px;
+}
+
+.modal-description{
+    margin-top:20px;
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+.modal-price{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid #334155;
+    color:#f97316;
+    font-size:2rem;
+    font-weight:bold;
+}
+.modal-specs{
+    margin-top:20px;
+}
+
+.modal-specs p{
+    margin-bottom:10px;
+    color:#e5e7eb;
+}
+
+.modal-text{
+    margin-top:20px;
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+.modal-price{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid #334155;
+    color:#f97316;
+    font-size:2rem;
+    font-weight:bold;
+}
+/* =========================
+   SECCIONES TIPO PÁGINA
+========================= */
+
+.hero{
+    min-height:100vh;
+}
+
+.catalog{
+    min-height:100vh;
+    padding-top:120px;
+}
+
+.features{
+    min-height:100vh;
+    padding-top:120px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.about{
+    min-height:75vh;
+    padding-top:120px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.contact{
+    min-height:50vh;
+    padding-top:80px;
+}
+section{
+    scroll-margin-top:90px;
+}
+/* =========================
+   SEPARACIÓN REAL ENTRE SECCIONES
+========================= */
+
+.hero{
+    min-height:100vh;
+    height:100vh;
+}
+
+.catalog{
+    min-height:100vh;
+    padding-top:140px;
+    padding-bottom:100px;
+    border-top:1px solid #1f2937;
+    background:#0f172a;
+}
+
+.features{
+    min-height:100vh;
+    padding-top:140px;
+    padding-bottom:100px;
+    border-top:1px solid #1f2937;
+    background:#111827;
+}
+
+.about{
+    min-height:80vh;
+    padding-top:140px;
+    padding-bottom:80px;
+    border-top:1px solid #1f2937;
+    background:#0f172a;
+}
+
+.contact{
+    min-height:50vh;
+    padding-top:100px;
+    padding-bottom:80px;
+    background:#111827;
+}
+
+section{
+    scroll-margin-top:90px;
+}
+/* =========================
+   FEEDBACK
+========================= */
+
+.feedback-float{
+
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    border:none;
+
+    background:#f97316;
+
+    color:white;
+
+    padding:14px 20px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    z-index:999;
+
+    font-weight:bold;
+}
+
+.feedback-modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.8);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:2000;
+}
+
+.feedback-modal.active{
+    display:flex;
+}
+
+.feedback-box{
+
+    width:500px;
+    max-width:90%;
+
+    background:#1e293b;
+
+    padding:30px;
+
+    border-radius:20px;
+}
+
+.feedback-box textarea{
+
+    width:100%;
+    height:180px;
+
+    margin-top:20px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    resize:none;
+}
+
+.send-feedback-btn{
+
+    width:100%;
+
+    margin-top:20px;
+
+    border:none;
+
+    background:#f97316;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+.close-feedback{
+
+    float:right;
+
+    font-size:28px;
+
+    cursor:pointer;
+}
+/* =========================
+   RESPONSIVE FINAL
+========================= */
+
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:18px;
+        padding:18px 6%;
+        text-align:center;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .cart{
+        margin-top:5px;
+    }
+
+    .hero{
+        min-height:auto;
+        padding:80px 6%;
+        text-align:center;
+        background-position:center;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .hero-btn{
+        width:100%;
+        max-width:320px;
+        text-align:center;
+    }
+
+    .hero-cards{
+        grid-template-columns:1fr;
+    }
+
+    .hero-card{
+        width:100%;
+    }
+
+    .catalog{
+        padding:70px 6%;
+    }
+
+    .products-grid{
+        grid-template-columns:1fr;
+    }
+
+    .filters{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .filters input,
+    .filters select{
+        width:100%;
+    }
+
+    .features{
+        padding:70px 6%;
+    }
+
+    .features-grid{
+        grid-template-columns:1fr;
+    }
+
+    .about,
+    .contact{
+        padding:70px 6%;
+    }
+
+    .cart-sidebar{
+        width:100%;
+        right:-100%;
+    }
+
+    .modal-content{
+        width:92%;
+        max-height:85vh;
+        overflow-y:auto;
+    }
+
+    .bike-image{
+        height:220px;
+    }
+
+    .card-buttons{
+        flex-direction:column;
+    }
+
+    .feedback-float{
+        right:15px;
+        bottom:15px;
+        padding:12px 16px;
+        font-size:.9rem;
+    }
+
+    .feedback-box{
+        width:92%;
+    }
+}
+
+@media(max-width:480px){
+
+    .logo{
+        font-size:1.4rem;
+    }
+
+    .nav-links a{
+        font-size:.95rem;
+    }
+
+    .hero h1{
+        font-size:2.4rem;
+    }
+
+    .hero-badge{
+        font-size:.85rem;
+    }
+
+    .hero-card{
+        padding:18px;
+        gap:14px;
+    }
+
+    .hero-card-icon{
+        width:55px;
+        height:55px;
+        min-width:55px;
+        font-size:1.6rem;
+    }
+
+    .hero-card h3{
+        font-size:1.2rem;
+    }
+
+    .catalog h2,
+    .features h2,
+    .about h2,
+    .contact h2{
+        font-size:1.8rem;
+    }
+
+    .bike-card{
+        padding:18px;
+    }
+
+    .bike-image{
+        height:190px;
+    }
+
+    .modal-content{
+        padding:24px;
+    }
+
+    .modal-price{
+        font-size:1.6rem;
+    }
+}
+/* =========================
+   FIX HERO MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .hero{
+        min-height:100vh;
+        padding:140px 6% 60px;
+        align-items:flex-start;
+    }
+
+    .hero-content{
+        margin-top:20px;
+    }
+
+    .hero h1{
+        font-size:2.6rem;
+        line-height:1.15;
+        margin-bottom:25px;
+    }
+
+    .hero p{
+        font-size:1rem;
+        line-height:1.7;
+        margin-bottom:30px;
+    }
+
+    .hero-badge{
+        margin-bottom:22px;
+    }
+}
+
+@media(max-width:480px){
+
+    .hero{
+        padding-top:150px;
+    }
+
+    .hero h1{
+        font-size:2.25rem;
+    }
+}
+/* =========================
+   FIX FINAL HERO MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .hero{
+        min-height:auto;
+        height:auto;
+        padding:120px 6% 40px;
+        align-items:flex-start;
+    }
+
+    .hero-content{
+        margin-top:0;
+    }
+
+    .hero-badge{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:2.3rem;
+        line-height:1.15;
+        margin-bottom:18px;
+    }
+
+    .hero p{
+        font-size:.95rem;
+        line-height:1.6;
+        margin-bottom:24px;
+    }
+
+    .hero-buttons{
+        gap:12px;
+        margin-bottom:28px;
+    }
+
+    .hero-btn{
+        padding:14px 22px;
+    }
+
+    .hero-cards{
+        display:grid;
+        grid-template-columns:1fr;
+        gap:14px;
+    }
+
+    .hero-card{
+        padding:16px;
+    }
+
+    .hero-card-icon{
+        width:50px;
+        height:50px;
+        min-width:50px;
+        font-size:1.4rem;
+    }
+}
+
+@media(max-width:480px){
+
+    .hero{
+        padding-top:115px;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+}
+/* =========================
+   ADMIN PANEL
+========================= */
+
+.admin-section{
+    min-height:100vh;
+    padding:120px 8%;
+    background:#0f172a;
+}
+
+.admin-card{
+    max-width:700px;
+    margin:0 auto 40px;
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:18px;
+    padding:30px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.admin-card input,
+.admin-card textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:white;
+}
+
+.admin-card textarea{
+    min-height:120px;
+    resize:none;
+}
+
+.admin-card button,
+.admin-bike-item button{
+    border:none;
+    background:#f97316;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.admin-panel h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.admin-bike-item{
+    max-width:700px;
+    margin:0 auto 15px;
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:14px;
+    padding:20px;
+}
+
+.admin-bike-item button{
+    margin-right:10px;
+    margin-top:10px;
+}
+
+.hidden{
+    display:none !important;
+}
+/* =========================
+   STOCK
+========================= */
+
+.stock-badge{
+    display:inline-block;
+    margin-bottom:18px;
+    background:rgba(34,197,94,.15);
+    color:#22c55e;
+    border:1px solid rgba(34,197,94,.4);
+    padding:7px 12px;
+    border-radius:30px;
+    font-size:.85rem;
+    font-weight:bold;
+}
+
+.out-stock{
+    background:rgba(220,38,38,.15);
+    color:#ef4444;
+    border-color:rgba(220,38,38,.4);
+}
+
+.disabled-btn{
+    background:#475569 !important;
+    cursor:not-allowed !important;
+    opacity:.7;
+}
+.upload-box{
+    background:#0f172a;
+    border:1px dashed #334155;
+    border-radius:14px;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.upload-box input{
+    background:#111827;
+}
+
+#imageUploadMessage{
+    color:#22c55e;
+    font-size:.9rem;
+}
+/* =========================
+   ADMIN STATS
+========================= */
+
+.admin-stats{
+    max-width:1000px;
+    margin:0 auto 35px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:18px;
+}
+
+.admin-stat-card{
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:16px;
+    padding:22px;
+    text-align:center;
+}
+
+.admin-stat-card h3{
+    color:#f97316;
+    font-size:2rem;
+    margin-bottom:8px;
+}
+
+.admin-stat-card p{
+    color:#cbd5e1;
+    font-size:.9rem;
+}
+.cancel-edit-btn{
+    background:#475569 !important;
+}
+.clear-form-btn{
+    background:#334155 !important;
+}
+/* =========================
+   ADMIN UI IMPROVEMENT
+========================= */
+
+.admin-title-box{
+    max-width:900px;
+    margin:0 auto 35px;
+    text-align:center;
+}
+
+.admin-title-box span{
+    display:inline-block;
+    color:#f97316;
+    background:rgba(249,115,22,.12);
+    border:1px solid rgba(249,115,22,.35);
+    padding:8px 16px;
+    border-radius:30px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.admin-title-box h2{
+    font-size:2.6rem;
+    margin-bottom:12px;
+}
+
+.admin-title-box p{
+    color:#cbd5e1;
+}
+
+.admin-card.admin-form-grid{
+    max-width:900px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.admin-card.admin-form-grid textarea,
+.admin-card.admin-form-grid .upload-box,
+.admin-card.admin-form-grid button{
+    grid-column:1 / -1;
+}
+
+.admin-card select{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:white;
+}
+
+.admin-card input,
+.admin-card textarea,
+.admin-card select{
+    outline:none;
+    border:1px solid transparent;
+    transition:.3s;
+}
+
+.admin-card input:focus,
+.admin-card textarea:focus,
+.admin-card select:focus{
+    border-color:#f97316;
+    box-shadow:0 0 0 3px rgba(249,115,22,.15);
+}
+
+.admin-card{
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+}
+
+.admin-bike-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.admin-bike-item h3{
+    color:white;
+    margin-bottom:6px;
+}
+
+.admin-bike-item p{
+    color:#cbd5e1;
+}
+
+.admin-bike-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+@media(max-width:768px){
+
+    .admin-card.admin-form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .admin-title-box h2{
+        font-size:2rem;
+    }
+
+    .admin-bike-item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .admin-bike-actions{
+        width:100%;
+    }
+
+    .admin-bike-actions button{
+        flex:1;
+    }
+}
+.stock-ok{
+    color:#22c55e;
+    font-weight:600;
+    margin-top:8px;
+}
+
+.stock-empty{
+    color:#ef4444;
+    font-weight:700;
+    margin-top:8px;
+}

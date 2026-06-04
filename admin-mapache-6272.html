@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Mapache Bikes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Mapache Bikes</div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="bicicletas.html">Bicicletas</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="admin-section">
+
+    <div id="loginBox" class="admin-card">
+
+        <h2>Iniciar sesión</h2>
+
+        <input
+            type="email"
+            id="adminEmail"
+            placeholder="Correo"
+        >
+
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Contraseña"
+        >
+
+        <button onclick="loginAdmin()">
+            Entrar
+        </button>
+
+    </div>
+
+    <div id="adminPanel" class="admin-panel hidden">
+
+        <div class="admin-title-box">
+
+    <span>Panel administrativo</span>
+
+    <h2>
+        Gestión de Bicicletas
+    </h2>
+
+    <p>
+        Agrega, edita y administra el inventario de Mapache Bikes.
+    </p>
+
+</div>
+        <div class="admin-stats">
+
+    <div class="admin-stat-card">
+        <h3 id="totalBikes">0</h3>
+        <p>Total bicicletas</p>
+    </div>
+
+    <div class="admin-stat-card">
+        <h3 id="urbanBikes">0</h3>
+        <p>Urbanas</p>
+    </div>
+
+    <div class="admin-stat-card">
+        <h3 id="mountainBikes">0</h3>
+        <p>Montaña</p>
+    </div>
+
+    <div class="admin-stat-card">
+        <h3 id="totalStock">0</h3>
+        <p>Stock total</p>
+    </div>
+
+    <div class="admin-stat-card">
+        <h3 id="outStockBikes">0</h3>
+        <p>Agotadas</p>
+    </div>
+
+</div>
+
+        <form id="bikeForm" class="admin-card admin-form-grid">
+
+            <input id="bikeName" placeholder="Nombre">
+            <input id="bikeBrand" placeholder="Marca">
+
+            <select id="bikeCategory">
+                <option value="Bicicleta de Montaña">
+                    Bicicleta de Montaña
+                </option>
+
+                <option value="Bicicleta Urbana">
+                    Bicicleta Urbana
+                </option>
+            </select>
+
+            <input id="bikeFrame" placeholder="Cuadro">
+            <input id="bikeWheel" placeholder="Aro">
+            <input id="bikeTransmission" placeholder="Transmisión">
+            <input id="bikeSuspension" placeholder="Suspensión">
+            <input id="bikeBrakes" placeholder="Frenos">
+
+            <input
+                id="bikePrice"
+                type="number"
+                placeholder="Precio"
+            >
+
+            <input
+                id="bikeStock"
+                type="number"
+                placeholder="Stock"
+            >
+
+            <input
+                id="bikeImage"
+                placeholder="URL de imagen"
+            >
+
+            <div class="upload-box">
+
+                <input
+                    id="bikeImageFile"
+                    type="file"
+                    accept="image/*"
+                >
+
+                <button
+                    type="button"
+                    onclick="uploadBikeImage()"
+                >
+                    Subir imagen
+                </button>
+
+                <div id="imageUploadMessage"></div>
+
+            </div>
+
+            <textarea
+                id="bikeDescription"
+                placeholder="Descripción"
+            ></textarea>
+
+            <button
+                type="button"
+                onclick="saveBike()"
+            >
+                Guardar bicicleta
+            </button>
+            <button
+    type="button"
+    class="clear-form-btn"
+    onclick="clearForm()"
+>
+    Limpiar formulario
+</button>
+            <button
+    type="button"
+    class="cancel-edit-btn hidden"
+    id="cancelEditBtn"
+    onclick="cancelEdit()"
+>
+    Cancelar edición
+</button>
+
+        </form>
+
+        <div id="adminBikesList"></div>
+
+        <button
+            class="clear-cart-btn"
+            onclick="logoutAdmin()"
+        >
+            Cerrar sesión
+        </button>
+
+    </div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros | Mapache Bikes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Mapache Bikes</div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="bicicletas.html">Bicicletas</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="features">
+
+    <h2>¿Por qué elegir Mapache Bikes?</h2>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <h3>Modelos Seleccionados</h3>
+            <p>
+                Trabajamos únicamente con bicicletas que ofrecen calidad,
+                durabilidad y excelente relación precio-rendimiento.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Montaña y Ciudad</h3>
+            <p>
+                Contamos con bicicletas urbanas y de montaña para diferentes estilos de uso.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Atención Personalizada</h3>
+            <p>
+                Te ayudamos a encontrar la bicicleta ideal según tu presupuesto y necesidades.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="nosotros" class="about">
+
+    <h2>Sobre Mapache Bikes</h2>
+
+    <p>
+        Somos una tienda especializada en bicicletas de montaña y urbanas.
+        Nuestro objetivo es ofrecer modelos confiables para ciclistas principiantes
+        y experimentados, con atención directa y productos seleccionados.
+    </p>
+
+</section>
+
+<section id="contacto" class="contact">
+
+    <h2>Contacto</h2>
+
+    <p>WhatsApp: +591 62723822</p>
+
+    <p>Cochabamba - Bolivia</p>
+
+    <a
+        href="https://maps.app.goo.gl/1gJGPRsekMgbMojQ7"
+        target="_blank"
+        class="hero-btn"
+    >
+        Ver ubicación
+    </a>
+
+</section>
+
+<footer>
+    <p>© 2026 Mapache Bikes. Todos los derechos reservados.</p>
+</footer>
+
+<button
+    class="feedback-float"
+    onclick="openFeedback()"
+>
+    Danos tu opinión
+</button>
+
+<div
+    id="feedbackModal"
+    class="feedback-modal"
+>
+
+    <div class="feedback-box">
+
+        <span
+            class="close-feedback"
+            onclick="closeFeedback()"
+        >
+            ×
+        </span>
+
+        <h2>Tu opinión es importante</h2>
+
+        <textarea
+            id="feedbackText"
+            placeholder="Escribe tu opinión..."
+        ></textarea>
+
+        <button
+            class="send-feedback-btn"
+            onclick="sendFeedback()"
+        >
+            Enviar
+        </button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+    emailjs.init("j_Pw44IVBOsblgPPN");
+</script>
+
+<script src="js/feedback.js"></script>
+
+</body>
+</html>

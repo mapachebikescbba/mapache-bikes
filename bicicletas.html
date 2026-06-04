@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicicletas | Mapache Bikes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Mapache Bikes</div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="bicicletas.html">Bicicletas</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+        </ul>
+    </nav>
+
+    <div class="cart" onclick="toggleCart()">
+        🛒 <span id="cartCount">0</span>
+    </div>
+</header>
+
+<section id="catalogo" class="catalog">
+
+    <h2>Bicicletas Disponibles</h2>
+
+    <div class="filters">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar bicicleta..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">Todas</option>
+            <option value="Bicicleta de Montaña">Montaña</option>
+            <option value="Bicicleta Urbana">Urbana</option>
+        </select>
+
+    </div>
+
+    <div id="productsContainer" class="products-grid"></div>
+
+</section>
+
+<div id="cartSidebar" class="cart-sidebar">
+
+    <div class="cart-header">
+        <h2>Carrito</h2>
+
+        <span
+            class="close-cart"
+            onclick="toggleCart()"
+        >
+            ×
+        </span>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        Total:
+        <span id="cartTotal">$0</span>
+    </div>
+
+    <button
+        class="whatsapp-btn"
+        onclick="sendWhatsApp()"
+    >
+        Consultar por WhatsApp
+    </button>
+
+    <button
+        class="clear-cart-btn"
+        onclick="clearCart()"
+    >
+        Vaciar carrito
+    </button>
+
+</div>
+
+<div id="productModal" class="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close-btn"
+            onclick="closeModal()"
+        >
+            ×
+        </button>
+
+        <h2 id="modalBikeName"></h2>
+
+        <div
+            id="modalBikeCategory"
+            class="modal-category"
+        ></div>
+
+        <div
+            id="modalBikeDescription"
+            class="modal-description"
+        ></div>
+
+        <div
+            id="modalBikePrice"
+            class="modal-price"
+        ></div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Mapache Bikes. Todos los derechos reservados.</p>
+</footer>
+
+<button
+    class="feedback-float"
+    onclick="openFeedback()"
+>
+    Danos tu opinión
+</button>
+
+<div
+    id="feedbackModal"
+    class="feedback-modal"
+>
+
+    <div class="feedback-box">
+
+        <span
+            class="close-feedback"
+            onclick="closeFeedback()"
+        >
+            ×
+        </span>
+
+        <h2>Tu opinión es importante</h2>
+
+        <textarea
+            id="feedbackText"
+            placeholder="Escribe tu opinión..."
+        ></textarea>
+
+        <button
+            class="send-feedback-btn"
+            onclick="sendFeedback()"
+        >
+            Enviar
+        </button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+    emailjs.init("j_Pw44IVBOsblgPPN");
+</script>
+
+<script src="js/feedback.js"></script>
+
+</body>
+</html>
